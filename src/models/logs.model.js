@@ -1,31 +1,31 @@
 const { Schema, model, Model } = require('mongoose');
 
-const collectionNames = require("../../config/models");
+const collectionNames = require('../../config/models');
 
 const schema = new Schema(
-    {
-        message: {
-            type: String,
-            default: '',
-        },
-        stack: {
-            type: String,
-            default: '',
-        },
-        type: {
-            type: String,
-            default: 'error', // error, info
-        },
+  {
+    message: {
+      type: String,
+      default: '',
     },
-    {
-        timestamps: true,
+    stack: {
+      type: String,
+      default: '',
     },
+    type: {
+      type: String,
+      default: 'error', // error, info
+    },
+  },
+  {
+    timestamps: true,
+  },
 );
 
 class Log extends Model {
-    static async addItem(data) {
-        return await this.create(data);
-    }
+  static async addItem(data) {
+    return await this.create(data);
+  }
 }
 
 schema.loadClass(Log);
